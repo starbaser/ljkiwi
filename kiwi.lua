@@ -2,11 +2,11 @@
 
 local ffi
 do
-   local ffi_loader = package.preload["ffi"]
-   if ffi_loader == nil then
+   local ok
+   ok, ffi = pcall(require, "ffi")
+   if not ok then
       return require("ljkiwi")
    end
-   ffi = ffi_loader() --[[@as ffilib]]
 end
 
 local kiwi = {}
